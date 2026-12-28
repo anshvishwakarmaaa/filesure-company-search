@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta
+    name="description"
+    content="Search companies by name, old name, or company number, with spelling-tolerant matching and state/status filters."
+  >
+  <title>Company Search</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="topbar">
+    <div class="topbar-inner">
+      <span class="brand">Company Search</span>
+      <span class="topbar-note">600 companies</span>
+    </div>
+  </div>
+
+  <main class="container">
+    <header class="page-header">
+      <h1>Find a company</h1>
+      <p class="subtitle">
+        Search by current name, old name, or company number.
+        Spelling mistakes are okay.
+      </p>
+    </header>
+
+    <section class="search-panel" aria-label="Search and filters">
+      <div class="controls">
+        <div class="field field-search">
+          <label for="searchInput">Search companies</label>
+          <input
+            id="searchInput"
+            type="search"
+            placeholder="Name, old name, or company number"
+            autocomplete="off"
+            disabled
+          >
+        </div>
+
+        <div class="field">
+          <label for="stateFilter">State</label>
+          <select id="stateFilter" disabled>
+            <option value="">All states</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="statusFilter">Status</label>
+          <select id="statusFilter" disabled>
+            <option value="">All statuses</option>
+          </select>
+        </div>
+
+        <div class="field field-button">
+          <button id="clearFiltersButton" type="button" disabled>Clear filters</button>
+        </div>
+      </div>
+
+      <p id="message" class="message" aria-live="polite">Loading companies…</p>
+      <button id="retryButton" type="button" hidden>Retry loading data</button>
+    </section>
+
+    <section id="suggestionsSection" aria-labelledby="suggestionsHeading" hidden>
+      <h2 id="suggestionsHeading">Did you mean…?</h2>
+      <div id="suggestionsList" class="suggestions-list"></div>
+    </section>
+
+    <section aria-labelledby="previewHeading">
+      <h2 id="previewHeading">Start searching</h2>
+      <ul id="previewList" class="preview-list"></ul>
+    </section>
+
+    <footer class="footer">
+      Searches 600 made-up companies provided for this project.
+      Search runs entirely in your browser.
+    </footer>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
