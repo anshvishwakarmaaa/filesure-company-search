@@ -77,7 +77,9 @@ function normalizeText(value) {
     .replace(/&/g, " and ")
     .replace(/[^a-z0-9]+/g, " ")
     .trim()
-    .replace(/\s+/g, " ");
+    .replace(/\s+/g, " ")
+    .replace(/\bpvt\b/g, "private")
+    .replace(/\bltd\b/g, "limited")
 }
 
 function normalizeCompanyNumber(value) {
